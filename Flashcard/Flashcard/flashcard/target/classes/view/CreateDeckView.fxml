@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- SCREEN 6: Create deck dialog (blue title bar).
+     The red errorLabel is hidden until the controller shows it. -->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="flashcard.Controller.CreateDeckController"
+      stylesheets="@../css/style.css"
+      styleClass="window"
+      prefWidth="440" prefHeight="340" minWidth="360" minHeight="300">
+
+    <Label text="Create deck" styleClass="dialog-title, title-create" maxWidth="Infinity"/>
+
+    <VBox styleClass="dialog-body" spacing="8" VBox.vgrow="ALWAYS">
+
+        <Label text="Deck name" styleClass="label-front"/>
+        <TextField fx:id="nameField" promptText="e.g. Java basics"/>
+
+        <Label text="Description (optional)" styleClass="hint"/>
+        <TextArea fx:id="descriptionArea" promptText="What is this deck about?"
+                  wrapText="true" minHeight="60" VBox.vgrow="ALWAYS"/>
+
+        <!-- Hidden until there is an error to show -->
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+               visible="false" managed="false"/>
+
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+            <Button fx:id="cancelButton" text="Cancel"
+                    styleClass="btn-outline, btn-md" onAction="#onCancel"/>
+            <Button fx:id="createButton" text="Create"
+                    styleClass="btn-blue, btn-md" onAction="#onCreate" defaultButton="true"/>
+        </HBox>
+
+    </VBox>
+</VBox>

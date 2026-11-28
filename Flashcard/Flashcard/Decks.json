@@ -1,0 +1,16 @@
+{
+  "Java" : {
+    "name" : "Java",
+    "description" : "",
+    "cards" : [ {
+      "question" : "2 +6",
+      "answer" : "8"
+    }, {
+      "question" : "21 - 7",
+      "answer" : "14"
+    }, {
+      "question" : "what is OOP?",
+      "answer" : "OOP (Object-Oriented Programming) means building a program from objects. Each object holds its own data and the actions that work on that data.\n\nA class is the blueprint, and an object is one thing built from it. Card is a class, and a card with the question \"What is static?\" is an object.\n\nThe four main ideas:\n\nEncapsulation: keep data private and change it only through methods, like editQuestion(...).\nAbstraction: use something without knowing how it works inside. Your controller calls app.saveDecks() and doesn't care that it uses Jackson.\nInheritance: one class builds on another. App extends Application gets JavaFX's startup code for free.\nPolymorphism: one name, many versions. TextFileDeckRepository and a future database repository could both be used as a DeckRepository."
+    } ]
+  }
+}

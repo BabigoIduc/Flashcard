@@ -1,0 +1,10 @@
+{
+  "deck" : {
+    "name" : "deck",
+    "description" : "mot",
+    "cards" : [ {
+      "question" : "mot",
+      "answer" : "1"
+    } ]
+  }
+}

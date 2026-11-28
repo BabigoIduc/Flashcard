@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- SCREEN 4: Add card dialog (green title bar, empty Front/Back).
+     The text boxes grow when the window is resized. -->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="flashcard.Controller.AddCardController"
+      stylesheets="@../css/style.css"
+      styleClass="window"
+      prefWidth="480" prefHeight="420" minWidth="380" minHeight="340">
+
+    <Label text="Add card" styleClass="dialog-title, title-add" maxWidth="Infinity"/>
+
+    <VBox styleClass="dialog-body" spacing="8" VBox.vgrow="ALWAYS">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Deck" styleClass="hint" minWidth="40"/>
+            <ComboBox fx:id="deckCombo" prefWidth="200">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </HBox>
+
+        <Label text="Front" styleClass="label-front"/>
+        <TextArea fx:id="frontArea" promptText="Type the question"
+                  wrapText="true" minHeight="60" VBox.vgrow="ALWAYS"/>
+
+        <Label text="Back" styleClass="label-back"/>
+        <TextArea fx:id="backArea" promptText="Type the answer"
+                  wrapText="true" minHeight="60" VBox.vgrow="ALWAYS"/>
+
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+            <Button fx:id="closeButton" text="Close"
+                    styleClass="btn-outline, btn-md" onAction="#onClose"/>
+            <Button fx:id="addButton" text="Add"
+                    styleClass="btn-blue, btn-md" onAction="#onAdd" defaultButton="true"/>
+        </HBox>
+
+    </VBox>
+</VBox>
